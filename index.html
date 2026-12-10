@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille rançongiciels et PME</title>
+<meta name="claude:search" content="Page de veille informatique sur les rançongiciels (ransomwares) et les attaques contre les PME en France. Elle montre les chiffres clés, la synthèse du mois, un journal d'articles datés que l'on filtre par catégorie, le déroulé d'une attaque avec ses parades et la méthode de veille. Un mode présentation affiche une section à la fois. Style bulletin d'alerte, bleu nuit et vermillon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan : bulletin d'alerte. Colonne large alignée à gauche, bandeau d'état en mono, titres condensés, vermillon réservé à l'alerte, sarcelle aux parades. */
+:root{--paper:#EEF1F4;--surface:#FFFFFF;--ink:#0F1B2D;--muted:#566779;--line:#CBD3DC;--accent:#D63A1A;--safe:#0B7767;
+--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,Segoe UI,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0B131F;--surface:#121D2C;--ink:#E7EDF4;--muted:#93A4B8;--line:#27364A;--accent:#FF6B47;--safe:#43CDB2;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0B131F;--surface:#121D2C;--ink:#E7EDF4;--muted:#93A4B8;--line:#27364A;--accent:#FF6B47;--safe:#43CDB2;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--body)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:var(--display);text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800}
+main{max-width:1120px;margin:0 auto;padding:0 20px 96px}
+main>section{padding:44px 0;border-top:1px solid var(--line)}
+.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.src{font:400 .78rem/1.4 var(--mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.status{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px 20px;background:var(--ink);color:var(--paper);font:500 .78rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.status .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:8px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.status button{margin-left:auto;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--paper);border:0;padding:7px 12px;cursor:pointer}
+.status button:hover{background:var(--accent);color:#fff}
+</style>
+<div class="status">
+  <span><span class="dot"></span>Veille active</span>
+  <span>Mise à jour : <span id="maj">10 déc. 2026</span></span>
+  <span><span id="nb">8</span> entrées</span>
+  <span>Passage de l'agent : chaque lundi matin</span>
+  <button id="btnPres" type="button">Mode présentation</button>
+</div>
+
+<main id="main">
+
+<style>
+#intro{border-top:0;padding-top:56px}
+h1{font-size:clamp(3.2rem,11vw,8rem);font-weight:800;letter-spacing:-.01em}
+h1 .vs{color:var(--accent)}
+.lead{max-width:62ch;font-size:1.15rem;margin:22px 0 0}
+.q{margin:26px 0 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--surface);max-width:70ch}
+.q b{font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+</style>
+<section id="intro">
+  <p class="eyebrow">Veille informatique · cybersécurité</p>
+  <h1><span class="scr">Rançongiciels</span><br><span class="vs">×</span> <span class="scr">PME</span></h1>
+  <p class="lead">Suivi hebdomadaire des attaques par rançongiciel (ransomware) qui touchent les petites et moyennes entreprises en France : incidents, chiffres officiels et mesures de protection.</p>
+  <p class="q"><b>Problématique</b>Comment une PME peut-elle se protéger face à la montée des rançongiciels, alors qu'elle n'a ni équipe sécurité ni gros budget ?</p>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.tile{background:var(--surface);padding:20px}
+.tile .n{font:800 clamp(3rem,6vw,4.4rem)/.9 var(--display);font-variant-numeric:tabular-nums}
+.tile .n small{font-size:.45em;color:var(--muted);font-weight:600}
+.tile p{margin:10px 0 8px;font-size:.95rem}
+.tile .delta{font:500 .78rem var(--mono);color:var(--accent)}
+.chart{margin-top:30px;display:grid;gap:10px;max-width:760px}
+.bar{display:grid;grid-template-columns:52px 1fr 52px;gap:12px;align-items:center;font:500 .85rem var(--mono)}
+.bar i{display:block;height:22px;background:var(--ink)}
+.bar.last i{background:var(--accent)}
+.bar .track{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%)}
+</style>
+<section id="chiffres">
+  <p class="eyebrow">01 · Chiffres clés</p>
+  <h2>Les PME, première cible</h2>
+  <div class="tiles">
+    <div class="tile"><div class="n">48<small> %</small></div><p>des victimes de rançongiciel connues de l'ANSSI en 2025 sont des PME, TPE ou ETI.</p><div class="delta">37 % en 2024</div><div class="src">ANSSI, Panorama de la cybermenace 2025</div></div>
+    <div class="tile"><div class="n">128</div><p>compromissions par rançongiciel portées à la connaissance de l'ANSSI en 2025.</p><div class="delta">141 en 2024</div><div class="src">ANSSI, Panorama de la cybermenace 2025</div></div>
+    <div class="tile"><div class="n">80<small> %</small></div><p>des TPE et PME interrogées ne se disent pas préparées à une attaque, ou ne savent pas si elles le sont.</p><div class="delta">Freins : connaissances, budget, temps</div><div class="src">Baromètre Cybermalveillance.gouv.fr 2025</div></div>
+    <div class="tile"><div class="n">8<small> / 48</small></div><p>cyberattaques rapportées par la presse en une semaine concernaient la France.</p><div class="delta">Semaine du 27 nov. 2026</div><div class="src">LeMagIT, Cyberhebdo</div></div>
+  </div>
+  <p class="eyebrow" style="margin-top:34px">Part des PME, TPE et ETI parmi les victimes de rançongiciel (ANSSI)</p>
+  <div class="chart" role="img" aria-label="Part des PME parmi les victimes : 34 % en 2021, 40 % en 2022, 37 % en 2024, 48 % en 2025">
+    <div class="bar"><span>2021</span><div class="track"><i style="width:34%"></i></div><span>34 %</span></div>
+    <div class="bar"><span>2022</span><div class="track"><i style="width:40%"></i></div><span>40 %</span></div>
+    <div class="bar"><span>2024</span><div class="track"><i style="width:37%"></i></div><span>37 %</span></div>
+    <div class="bar last"><span>2025</span><div class="track"><i style="width:48%"></i></div><span>48 %</span></div>
+  </div>
+  <p class="src" style="margin-top:10px">Échelle 0 à 100 %, un repère tous les 20 %. Année 2023 non relevée. Le total d'attaques connues baisse, mais la part des petites structures augmente.</p>
+</section>
+
+<style>
+.syn{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 34px;margin:24px 0 0;padding:0;list-style:none;counter-reset:s}
+.syn li{counter-increment:s;padding:14px 0 0;border-top:2px solid var(--ink)}
+.syn li::before{content:counter(s,decimal-leading-zero);font:500 .78rem var(--mono);color:var(--accent);display:block;margin-bottom:4px}
+.syn b{display:block;font-weight:600;font-size:1.08rem;margin-bottom:4px}
+</style>
+<section id="synthese">
+  <p class="eyebrow">02 · Synthèse du mois · <span id="synMois"></span></p>
+  <h2>Ce qu'il faut retenir</h2>
+  <ol class="syn" id="synList"></ol>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 14px}
+.tools button{font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:8px 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tools input{flex:1 1 200px;min-width:0;font:400 .95rem var(--body);padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.entry{display:grid;grid-template-columns:120px 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.entry .when{font:500 .85rem/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.entry .when em{display:block;font-style:normal;color:var(--muted);font-weight:400}
+.entry h3{margin:0 0 6px;font:600 1.1rem/1.3 var(--body)}
+.entry p{margin:0 0 8px;max-width:72ch}
+.entry .keep{padding-left:12px;border-left:3px solid var(--safe)}
+.entry .keep b{font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--safe);display:block}
+.pill{display:inline-block;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border:1px solid currentColor;margin-right:6px}
+.pill.Incident,.pill.new{color:var(--accent)}.pill.new{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pill.Prévention{color:var(--safe)}
+#vide{display:none;padding:18px 0;color:var(--muted)}
+@media (max-width:620px){.entry{grid-template-columns:1fr}}
+</style>
+<section id="journal">
+  <p class="eyebrow">03 · Journal de veille</p>
+  <h2>Les articles retenus</h2>
+  <div class="tools">
+    <button type="button" data-cat="" aria-pressed="true">Tout</button>
+    <button type="button" data-cat="Incident" aria-pressed="false">Incidents</button>
+    <button type="button" data-cat="Chiffres" aria-pressed="false">Chiffres</button>
+    <button type="button" data-cat="Prévention" aria-pressed="false">Prévention</button>
+    <input id="rech" type="search" placeholder="Rechercher : sauvegarde, clinique, prestataire…" aria-label="Rechercher dans le journal">
+  </div>
+  <div id="liste"></div>
+  <p id="vide">Aucune entrée ne correspond à ce filtre.</p>
+</section>
+
+<style>
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.step{background:var(--surface);padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.step .k{font:800 2.4rem/1 var(--display);color:var(--accent)}
+.step h3{margin:0;font:600 1.02rem/1.25 var(--body)}
+.step p{margin:0;font-size:.92rem}
+.step .par{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem}
+.step .par b{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--safe);display:block}
+@media (max-width:900px){.chain{grid-template-columns:1fr 1fr}}@media (max-width:480px){.chain{grid-template-columns:1fr}}
+</style>
+<section id="attaque">
+  <p class="eyebrow">04 · Comprendre</p>
+  <h2>Une attaque en 5 étapes, et la parade à chacune</h2>
+  <div class="chain">
+    <div class="step"><div class="k">1</div><h3>Accès initial</h3><p>Courriel piégé, mot de passe volé, VPN ou accès distant non mis à jour.</p><div class="par"><b>Parade</b>Double authentification, mises à jour, sensibilisation des salariés.</div></div>
+    <div class="step"><div class="k">2</div><h3>Prise de contrôle</h3><p>L'attaquant obtient des droits administrateur et explore le réseau.</p><div class="par"><b>Parade</b>Comptes administrateur séparés, droits limités au nécessaire, EDR.</div></div>
+    <div class="step"><div class="k">3</div><h3>Vol des données</h3><p>Les fichiers sont copiés avant le chiffrement, pour faire pression deux fois.</p><div class="par"><b>Parade</b>Réseau cloisonné, surveillance des flux sortants.</div></div>
+    <div class="step"><div class="k">4</div><h3>Chiffrement</h3><p>Serveurs, postes et sauvegardes accessibles deviennent illisibles.</p><div class="par"><b>Parade</b>Sauvegardes 3-2-1 dont une copie hors ligne, restaurations testées.</div></div>
+    <div class="step"><div class="k">5</div><h3>Extorsion</h3><p>Demande de rançon et menace de publier les données volées.</p><div class="par"><b>Parade</b>Ne pas payer, plan de continuité, plainte, notification à la CNIL sous 72 h.</div></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px;margin-top:24px}
+.two h3{font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;color:var(--muted)}
+.check{list-style:none;margin:0;padding:0}
+.check li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:15px;width:14px;height:8px;border-left:3px solid var(--safe);border-bottom:3px solid var(--safe);transform:rotate(-45deg)}
+.check.alert li::before{border:0;width:10px;height:10px;top:17px;background:var(--accent);transform:none}
+</style>
+<section id="protection">
+  <p class="eyebrow">05 · Réponse à la problématique</p>
+  <h2>Le socle de protection d'une PME</h2>
+  <div class="two">
+    <div><h3>Avant : cinq mesures peu coûteuses</h3>
+      <ul class="check">
+        <li><b>Sauvegardes isolées et testées.</b> Trois copies, deux supports, une hors ligne. Une sauvegarde jamais restaurée ne compte pas.</li>
+        <li><b>Double authentification</b> sur la messagerie, le VPN et les comptes administrateur.</li>
+        <li><b>Mises à jour</b> des postes, serveurs et équipements exposés à Internet.</li>
+        <li><b>Sensibilisation</b> des salariés à l'hameçonnage, au moins une fois par an.</li>
+        <li><b>Plan de continuité.</b> Savoir combien de jours l'entreprise tient sans informatique, et avec quel matériel de secours.</li>
+      </ul></div>
+    <div><h3>Pendant : les réflexes officiels</h3>
+      <ul class="check alert">
+        <li>Déconnecter les machines touchées d'Internet et du réseau.</li>
+        <li>Alerter tout de suite le service ou le prestataire informatique.</li>
+        <li>Ne pas payer la rançon : rien ne garantit la restitution des données.</li>
+        <li>Conserver les preuves (journaux, messages, disques).</li>
+        <li>Porter plainte et se faire assister via Cybermalveillance.gouv.fr.</li>
+      </ul>
+      <p class="src" style="margin-top:10px">D'après la fiche « rançongiciels » de Ma Sécurité (ministère de l'Intérieur), mise à jour le 10/11/2026.</p></div>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:24px 0 30px;counter-reset:f}
+.flow div{padding:16px 18px 16px 0;border-top:3px solid var(--ink);counter-increment:f}
+.flow div::before{content:"Étape " counter(f);font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+.flow b{display:block;margin-bottom:2px}
+.flow span{font-size:.92rem}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.srcs a{display:block;padding:8px 12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-size:.92rem}
+.srcs a:hover{border-color:var(--accent)}
+.srcs small{font:400 .72rem var(--mono);color:var(--muted);display:block}
+@media (max-width:800px){.flow{grid-template-columns:1fr 1fr}}@media (max-width:440px){.flow{grid-template-columns:1fr}}
+</style>
+<section id="methode">
+  <p class="eyebrow">06 · Méthode</p>
+  <h2>Comment cette veille fonctionne</h2>
+  <div class="flow">
+    <div><b>Collecte</b><span>Chaque lundi, un agent IA interroge le web sur les rançongiciels et les PME en France.</span></div>
+    <div><b>Tri</b><span>Il garde les articles datés, sourcés, qui apportent un fait nouveau. Source officielle avant presse, presse avant blog.</span></div>
+    <div><b>Fiche</b><span>Chaque article devient une entrée : date, source, résumé, ce que j'en retiens.</span></div>
+    <div><b>Synthèse</b><span>Les tendances du mois sont réécrites à partir des nouvelles entrées.</span></div>
+  </div>
+  <p class="eyebrow">Sources suivies</p>
+  <ul class="srcs">
+    <li><a href="https://www.cert.ssi.gouv.fr/">CERT-FR / ANSSI<small>Officiel · alertes et panorama annuel</small></a></li>
+    <li><a href="https://www.cybermalveillance.gouv.fr/">Cybermalveillance.gouv.fr<small>Officiel · assistance et baromètre TPE-PME</small></a></li>
+    <li><a href="https://www.masecurite.interieur.gouv.fr/">Ma Sécurité<small>Officiel · fiches pratiques entreprises</small></a></li>
+    <li><a href="https://www.lemagit.fr/">LeMagIT<small>Presse · Cyberhebdo chaque vendredi</small></a></li>
+    <li><a href="https://frenchbreaches.com/">FrenchBreaches<small>Suivi · incidents français</small></a></li>
+    <li><a href="https://fuitesinfos.fr/ransomware/">Fuites Infos<small>Suivi · revendications de groupes</small></a></li>
+    <li><a href="https://www.zataz.com/">ZATAZ<small>Presse · cybercriminalité</small></a></li>
+  </ul>
+</section>
+
+</main>
+
+<style>
+#nav{display:none}
+body.present #nav{display:flex;position:fixed;left:0;right:0;bottom:0;gap:10px;align-items:center;justify-content:center;padding:10px;background:var(--ink);color:var(--paper);font:500 .85rem var(--mono)}
+#nav button{font:inherit;padding:8px 14px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+html.present{font-size:118%}
+body.present main>section{display:none;border-top:0;padding-top:40px}
+body.present main>section.on{display:block}
+body.present #journal .entry:nth-child(n+5){display:none}
+</style>
+<div id="nav"><button type="button" id="prev">← Précédent</button><span id="pos">1 / 7</span><button type="button" id="next">Suivant →</button><button type="button" id="quit">Quitter</button></div>
+
+<script>
+/* ===== DONNÉES DE LA VEILLE (mises à jour chaque semaine) ===== */
+const MAJ = "2026-12-10";
+const SYNTHESE = {
+  mois: "Décembre 2026",
+  points: [
+    ["La santé et les collectivités restent en première ligne", "Clinique Bizet à Paris (près de 150 opérations annulées), CHU de Bordeaux, mairie de Cormeilles-en-Parisis : trois attaques avec demande de rançon ou rançongiciel en moins de trois semaines."],
+    ["Les prestataires informatiques servent de porte d'entrée", "Infflux, Septeo IT Solutions, Inmac Wstore : quand le fournisseur est touché, ses clients PME le sont par ricochet. L'ANSSI consacre un chapitre de son panorama au ciblage des sous-traitants."],
+    ["Les sauvegardes sont visées en même temps que les données", "Chez Next One, les serveurs de sauvegarde ont été chiffrés avec l'ERP. Reprise partielle en 48 h grâce à un serveur prêté, mais un mois pour revenir à la normale."],
+    ["Refuser de payer devient la règle affichée", "Cormeilles-en-Parisis a isolé ses serveurs, saisi l'ANSSI et refusé la rançon, conformément à la consigne du ministère de l'Intérieur."],
+    ["Moins d'attaques connues, mais plus de PME parmi elles", "128 cas connus de l'ANSSI en 2025 contre 141 en 2024, alors que la part des PME, TPE et ETI passe de 37 % à 48 %."]
+  ]
+};
+/* cat : "Incident" | "Chiffres" | "Prévention". Entrées les plus récentes en premier. */
+const ENTREES = [
+/*NOUVELLES-ENTREES-ICI*/
+{d:"2026-12-07",src:"LeBigData (d'après France Inter)",url:"https://www.lebigdata.fr/une-cyberattaque-paralyse-une-clinique-parisienne-pres-de-150-operations-annulees",cat:"Incident",secteur:"Santé privée",
+ titre:"Clinique Bizet (Paris) : près de 150 opérations annulées après une cyberattaque",
+ resume:"Dans la nuit du 6 au 7 décembre, la clinique perd ses logiciels de soins et son téléphone. Les pirates demandent une rançon. Les interventions du lundi sont annulées, les cas urgents transférés.",
+ retiens:"Une structure de taille moyenne s'arrête net sans informatique. La vraie question pour une PME : combien de jours peut-on tenir, et avec quel mode dégradé ?"},
+{d:"2026-12-04",src:"LeMagIT",url:"https://www.lemagit.fr/actualites/366655735/Cyberhebdo-du-4-decembre-2026-de-mal-en-pis",cat:"Incident",secteur:"Multi-secteurs",
+ titre:"Cyberhebdo du 4 décembre : macompta.fr, Kubii, BRED et Cormeilles-en-Parisis touchés",
+ resume:"Une cinquantaine d'attaques dans le monde, quatre en France. L'éditeur macompta.fr suspend ses services trois jours. La mairie de Cormeilles-en-Parisis reçoit une demande de rançon et refuse de payer.",
+ retiens:"macompta.fr avait placé sa facturation électronique sur des serveurs distincts : elle n'a pas été touchée. Le cloisonnement limite les dégâts."},
+{d:"2026-11-27",src:"LeMagIT",url:"https://www.lemagit.fr/actualites/366655521/Cyberhebdo-du-27-novembre-2026-une-semaine-dune-intensite-sans-precedent",cat:"Incident",secteur:"Multi-secteurs",
+ titre:"Cyberhebdo du 27 novembre : 8 victimes françaises sur 48 attaques recensées",
+ resume:"CHU de Bordeaux visé par un rançongiciel revendiqué par Scarlettgroup, Inmac Wstore incapable de traiter ses commandes, vol de données clients chez Septeo IT Solutions.",
+ retiens:"Deux des victimes sont des fournisseurs informatiques de PME. Il faut demander à ses prestataires comment ils protègent nos données."},
+{d:"2026-11-27",src:"FrenchBreaches",url:"https://frenchbreaches.com/alertes/infflux-cyberattaque-fuite-donnees-fournisseur-carrefour-loreal-mwz33kx9e08t6py620m",cat:"Incident",secteur:"Prestataire IT",
+ titre:"Infflux, prestataire informatique de grands groupes, revendiqué par The Gentlemen",
+ resume:"Le groupe The Gentlemen, apparu en 2025, affiche Infflux sur son site de fuites depuis le 16 novembre. Revendication jugée crédible mais non confirmée par l'entreprise.",
+ retiens:"Une revendication n'est pas une preuve. En veille, toujours distinguer « revendiqué » et « confirmé »."},
+{d:"2026-11-10",src:"Ma Sécurité (ministère de l'Intérieur)",url:"https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/entreprises/comment-proteger-entreprise-contre-rancongiciels",cat:"Prévention",secteur:"Toutes entreprises",
+ titre:"Fiche officielle : protéger son entreprise contre les rançongiciels",
+ resume:"Fiche mise à jour le 10 novembre. Elle rappelle que le rançongiciel est une extorsion punie de sept ans de prison et 100 000 € d'amende, et liste les réflexes en cas d'attaque.",
+ retiens:"Document de référence à afficher dans l'entreprise : déconnecter, alerter, ne pas payer, garder les preuves, porter plainte."},
+{d:"2026-11-09",src:"FrenchBreaches",url:"https://frenchbreaches.com/blog/le-geant-francais-de-laffichage-publicitaire-next-one-paralyse-par-une-cyberattaque",cat:"Incident",secteur:"Affichage publicitaire",
+ titre:"Next One : l'ERP et les sauvegardes chiffrés, un mois pour s'en remettre",
+ resume:"Fin septembre, un rançongiciel chiffre la base SQL Server du logiciel de gestion et les serveurs de sauvegarde. Devis et factures repartent en moins de 48 h sur un serveur prêté par le prestataire.",
+ retiens:"Le cas d'école : des sauvegardes branchées sur le même réseau tombent avec le reste. Il en faut une copie isolée, et un serveur de secours prévu d'avance."},
+{d:"2026-11-05",src:"FrenchBreaches",url:"https://frenchbreaches.com/alertes/cyberattaque-isae-supmeca-rancongiciel-infrastructure-informatique-mw4w3zidii5j32t03la",cat:"Incident",secteur:"Enseignement supérieur",
+ titre:"ISAE-Supméca : toute l'infrastructure touchée par un rançongiciel",
+ resume:"L'école d'ingénieurs de Saint-Ouen est attaquée le samedi 31 octobre. Plainte déposée le 2 novembre, l'ANSSI accompagne la recherche des failles.",
+ retiens:"L'attaque tombe un samedi, veille de jour férié : les pirates visent les moments où personne ne surveille."},
+{d:"2026-03-11",src:"ANSSI",url:"https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/",cat:"Chiffres",secteur:"France",
+ titre:"Panorama de la cybermenace 2025 : les PME pèsent 48 % des victimes de rançongiciel",
+ resume:"128 compromissions par rançongiciel connues de l'agence en 2025, contre 141 en 2024. Les PME, TPE et ETI passent de 37 % à 48 % des victimes, les collectivités de 17 % à 11 %.",
+ retiens:"Chiffre de référence de la veille. Il ne compte que les cas connus de l'ANSSI : la réalité est plus large."}
+];
+/* ===== FIN DES DONNÉES ===== */
+
+const $=s=>document.querySelector(s), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fmt=iso=>new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
+$("#maj").textContent=fmt(MAJ); $("#nb").textContent=ENTREES.length; $("#synMois").textContent=SYNTHESE.mois;
+SYNTHESE.points.forEach(([t,x])=>{const li=el("li");li.append(el("b","",t),document.createTextNode(x));$("#synList").append(li)});
+
+let cat="", q="";
+function draw(){
+  const box=$("#liste"); box.textContent=""; let n=0;
+  const lim=new Date(MAJ+"T12:00:00").getTime()-7*864e5;
+  [...ENTREES].sort((a,b)=>b.d.localeCompare(a.d)).forEach(e=>{
+    if(cat&&e.cat!==cat)return;
+    if(q&&!(e.titre+e.resume+e.retiens+e.src+e.secteur).toLowerCase().includes(q))return;
+    n++;
+    const row=el("article","entry"), w=el("div","when",fmt(e.d)); w.append(el("em","",e.src));
+    const b=el("div"), tags=el("div");
+    if(new Date(e.d+"T12:00:00").getTime()>=lim)tags.append(el("span","pill new","Nouveau"));
+    tags.append(el("span","pill "+e.cat,e.cat),el("span","pill",e.secteur));
+    const h=el("h3"), a=el("a","",e.titre); a.href=e.url; a.target="_blank"; a.rel="noopener"; h.append(a);
+    const k=el("p","keep"); k.append(el("b","","Ce que j'en retiens"),document.createTextNode(e.retiens));
+    tags.style.marginBottom="8px"; b.append(tags,h,el("p","",e.resume),k); row.append(w,b); box.append(row);
+  });
+  $("#vide").style.display=n?"none":"block";
+}
+document.querySelectorAll(".tools button").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.cat;document.querySelectorAll(".tools button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
+$("#rech").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});
+draw();
+
+/* Titre qui se « déchiffre » au chargement */
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const G="#%&@$0X1/\\<>*";
+  document.querySelectorAll(".scr").forEach(s=>{const t=s.textContent;let i=0;const id=setInterval(()=>{
+    s.textContent=[...t].map((c,j)=>j<i?c:G[Math.random()*G.length|0]).join(""); if(i++>t.length){s.textContent=t;clearInterval(id)}},55)});
+}
+
+/* Mode présentation : une section à la fois, flèches du clavier */
+const secs=[...document.querySelectorAll("main>section")]; let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,j)=>s.classList.toggle("on",j===cur));$("#pos").textContent=(cur+1)+" / "+secs.length;scrollTo(0,0)}
+function pres(on){document.body.classList.toggle("present",on);document.documentElement.classList.toggle("present",on);
+  if(on){show(0);try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+  else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}}
+$("#btnPres").addEventListener("click",()=>pres(!document.body.classList.contains("present")));
+$("#next").addEventListener("click",()=>show(cur+1)); $("#prev").addEventListener("click",()=>show(cur-1)); $("#quit").addEventListener("click",()=>pres(false));
+addEventListener("keydown",e=>{if(!document.body.classList.contains("present")||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();show(cur+1)}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();show(cur-1)}
+  else if(e.key==="Escape")pres(false)});
+</script>
+</body>
+</html>
