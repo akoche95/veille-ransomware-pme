@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flux RSS de la veille</title>
+<meta name="claude:search" content="Page des flux RSS d'une veille informatique sur les rançongiciels et les PME. Elle donne l'adresse du flux RSS du site pour s'y abonner, répertorie les flux des sources suivies avec une note sur quatre critères (rapidité, fiabilité, actualité, pertinence), et liste les autres canaux de collecte en push et en pull. Style bulletin d'alerte, bleu nuit et vermillon.">
+<link rel="alternate" type="application/rss+xml" title="Veille rançongiciels et PME" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan : même bulletin d'alerte que la page d'accueil. Colonne large à gauche, adresses de flux en mono, vermillon pour l'action, sarcelle pour les notes. */
+:root{--paper:#EEF1F4;--surface:#FFFFFF;--ink:#0F1B2D;--muted:#566779;--line:#CBD3DC;--accent:#D63A1A;--safe:#0B7767;
+--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,Segoe UI,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0B131F;--surface:#121D2C;--ink:#E7EDF4;--muted:#93A4B8;--line:#27364A;--accent:#FF6B47;--safe:#43CDB2;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0B131F;--surface:#121D2C;--ink:#E7EDF4;--muted:#93A4B8;--line:#27364A;--accent:#FF6B47;--safe:#43CDB2;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--body)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:var(--display);text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+main{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+main>section{padding:40px 0;border-top:1px solid var(--line)}
+.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.src{font:400 .78rem/1.4 var(--mono);color:var(--muted)}
+button.copy{font:500 .74rem var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+button.copy:hover{background:var(--ink);color:var(--paper)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.status{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px 20px;background:var(--ink);color:var(--paper);font:500 .78rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.status a{color:inherit}
+</style>
+<div class="status"><a href="index.html">← Retour à la veille</a><span>Flux RSS et sources</span></div>
+
+<main>
+
+<style>
+#top{border-top:0;padding-top:52px}
+.lead{max-width:64ch;font-size:1.12rem;margin:20px 0 0}
+</style>
+<section id="top">
+  <p class="eyebrow">Veille rançongiciels × PME · collecte et diffusion</p>
+  <h1>Flux RSS</h1>
+  <p class="lead">Un flux RSS est un fichier qu'un site met à jour à chaque nouvelle publication. Un agrégateur le lit à ma place et m'affiche les nouveautés de toutes mes sources au même endroit, sans visiter chaque site.</p>
+</section>
+
+<style>
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-top:22px}
+.feedbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px}
+.feedbox code{display:block;font:500 .95rem/1.4 var(--mono);word-break:break-all;margin:8px 0 12px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;font:800 1.7rem/1 var(--display);color:var(--accent)}
+</style>
+<section id="mon-flux">
+  <p class="eyebrow">01 · Diffuser</p>
+  <h2>S'abonner à cette veille</h2>
+  <div class="mine">
+    <div>
+      <div class="feedbox">
+        <span class="src">Adresse du flux RSS de ce site</span>
+        <code id="feedUrl">feed.xml</code>
+        <button class="copy" type="button" data-copy="#feedUrl">Copier l'adresse</button>
+        <a href="#apercu" style="margin-left:12px">Voir son contenu</a>
+      </div>
+      <p class="src" style="margin-top:10px">Format RSS 2.0. Une entrée par article retenu dans le journal de veille, avec le résumé et ce que j'en retiens. Mis à jour chaque vendredi.</p>
+    </div>
+    <ol class="steps">
+      <li>Copier l'adresse du flux.</li>
+      <li>Dans un agrégateur (Feedly, Inoreader…), choisir « Ajouter un flux » ou « Follow » et coller l'adresse.</li>
+      <li>Chaque nouvel article de la veille apparaît alors dans l'agrégateur, sans revenir sur le site.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:880px;font-size:.93rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td b{display:block}
+td .u{font:400 .8rem/1.4 var(--mono);word-break:break-all;color:var(--muted);display:block;margin:4px 0 8px}
+.pill{display:inline-block;font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border:1px solid currentColor}
+.pill.off{color:var(--safe)}
+.n{font:500 1rem var(--mono);color:var(--safe);letter-spacing:.12em;white-space:nowrap}
+.n i{font-style:normal;color:var(--line)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 28px;margin:18px 0 0;padding:0;list-style:none;font-size:.92rem}
+.legend b{font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;display:block;color:var(--muted)}
+</style>
+<style>
+.anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0 28px}
+.anat div{background:var(--surface);padding:14px 16px;font-size:.92rem}
+.anat code{display:block;font:500 .9rem var(--mono);color:var(--accent);margin-bottom:4px}
+.items{display:grid;gap:0}
+.it{display:grid;grid-template-columns:120px 1fr;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.it .when{font:500 .85rem/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.it h3{margin:0 0 6px;font:600 1.05rem/1.3 var(--body)}
+.it p{margin:0;max-width:74ch;font-size:.95rem}
+.it .pill{margin-bottom:6px}
+@media (max-width:620px){.it{grid-template-columns:1fr}}
+</style>
+<section id="apercu">
+  <p class="eyebrow">Le flux en clair</p>
+  <h2>Ce que contient le flux</h2>
+  <p class="lead" style="font-size:1rem">Un flux RSS est un fichier texte en XML. Chaque article y est rangé dans un bloc <code>&lt;item&gt;</code> fait de cinq balises. L'agrégateur lit ces balises pour afficher l'article.</p>
+  <div class="anat">
+    <div><code>&lt;title&gt;</code>Le titre de l'article.</div>
+    <div><code>&lt;link&gt;</code>L'adresse où lire l'article complet.</div>
+    <div><code>&lt;pubDate&gt;</code>La date de publication.</div>
+    <div><code>&lt;category&gt;</code>Le type : incident, chiffres ou prévention.</div>
+    <div><code>&lt;description&gt;</code>Le résumé et ce que j'en retiens.</div>
+  </div>
+  <p class="eyebrow"><span id="nbItems"></span>Les articles actuellement dans le flux</p>
+  <div class="items" id="items"><p class="src">Chargement du flux…</p></div>
+  <p class="src" style="margin-top:14px">Cette liste est lue directement dans <a href="feed.xml">feed.xml</a> : c'est exactement ce qu'un agrégateur reçoit. Le lien ouvre le fichier brut.</p>
+</section>
+
+<section id="sources">
+  <p class="eyebrow">02 · Sélectionner et collecter</p>
+  <h2>Les flux que je surveille</h2>
+  <div class="wrap">
+    <table id="tab">
+      <thead><tr><th>Source et adresse du flux</th><th>Type</th><th>Format</th><th>Rapidité</th><th>Fiabilité</th><th>Actualité</th><th>Pertinence</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <ul class="legend">
+    <li><b>Rapidité d'accès</b>L'information arrive-t-elle vite et sans inscription ?</li>
+    <li><b>Fiabilité</b>La source est-elle officielle, identifiée, vérifiée ?</li>
+    <li><b>Actualité</b>Le flux publie-t-il souvent et récemment ?</li>
+    <li><b>Pertinence</b>Le contenu parle-t-il vraiment de rançongiciels et de PME ?</li>
+  </ul>
+  <p class="src" style="margin-top:12px">Notes sur 3, attribuées par moi au 10 décembre 2026. Une source officielle très fiable peut être peu pertinente si elle parle surtout de failles techniques.</p>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.col{background:var(--surface);padding:20px}
+.col h3{margin:0 0 4px;font:800 1.9rem/1 var(--display);text-transform:uppercase}
+.col h3 span{color:var(--accent)}
+.col p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+.col ul{margin:0;padding-left:18px}
+.col li{margin-bottom:6px}
+</style>
+<section id="canaux">
+  <p class="eyebrow">03 · Les autres canaux</p>
+  <h2>Push et pull</h2>
+  <div class="cols">
+    <div class="col">
+      <h3><span>Push</span> · l'information vient à moi</h3>
+      <p>Je m'abonne une fois, puis je reçois les nouveautés sans rien faire.</p>
+      <ul>
+        <li><b>Flux RSS et Atom</b> réunis dans l'agrégateur.</li>
+        <li><b>Alertes Google</b> sur « rançongiciel PME » et « ransomware entreprise », reçues par mail.</li>
+        <li><b>Lettres d'information</b> des sources officielles.</li>
+        <li><b>Agent IA planifié</b> : il cherche chaque vendredi et me notifie les articles ajoutés.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3><span>Pull</span> · je vais la chercher</h3>
+      <p>Je décide du moment et de la question.</p>
+      <ul>
+        <li><b>Moteur de recherche</b> pour vérifier un fait ou trouver la source d'origine.</li>
+        <li><b>Sites de suivi</b> des revendications de groupes (FrenchBreaches, Fuites Infos).</li>
+        <li><b>Rapports annuels</b> : Panorama de la cybermenace de l'ANSSI, baromètre Cybermalveillance.</li>
+        <li><b>Réseaux sociaux professionnels</b> : comptes de l'ANSSI et de Cybermalveillance.gouv.fr.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="outil">
+  <p class="eyebrow">04 · L'outil</p>
+  <h2>Lire ces flux dans un agrégateur</h2>
+  <div class="mine">
+    <ol class="steps">
+      <li>Créer un compte gratuit sur un agrégateur. Feedly accepte 100 flux en gratuit, Inoreader 150 sans publicité.</li>
+      <li>Créer un dossier « Rançongiciels PME ».</li>
+      <li>Copier chaque adresse du tableau et l'ajouter au dossier.</li>
+      <li>Consulter le dossier une fois par semaine et ne garder que les articles datés, sourcés, qui apportent un fait nouveau.</li>
+    </ol>
+    <div>
+      <p style="margin-top:0;max-width:52ch">L'agrégateur sert à la <b>collecte</b>. L'<b>analyse</b> reste manuelle : chaque article retenu passe dans le journal de veille avec un résumé et une leçon pour une PME.</p>
+      <p><a href="index.html#journal">Voir le journal de veille →</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ===== FLUX SUIVIS : [nom, à quoi il sert, adresse, type, format, rapidité, fiabilité, actualité, pertinence] ===== */
+const FLUX = [
+["CERT-FR (ANSSI) · toutes les publications","Alertes, avis et bulletins du centre gouvernemental.","https://cert.cyber.gouv.fr/feed/","Officiel","RSS",3,3,3,2],
+["CERT-FR · alertes de sécurité","Seulement les alertes graves, environ une par semaine.","https://www.cert.ssi.gouv.fr/alerte/feed/","Officiel","RSS",3,3,2,2],
+["Cybermalveillance.gouv.fr · actualités","Menaces du moment pour les particuliers et les petites structures.","https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites","Officiel","Atom",2,3,2,3],
+["Cybermalveillance.gouv.fr · bonnes pratiques","Fiches de prévention, publiées rarement mais durables.","https://www.cybermalveillance.gouv.fr/feed/atom-flux-bonnes-pratiques","Officiel","Atom",2,3,1,3],
+["LeMagIT","Presse spécialisée, publie le Cyberhebdo chaque vendredi.","https://www.lemagit.fr/rss/ContentSyndication.xml","Presse","RSS",3,2,3,3],
+["Le Monde Informatique · sécurité","Actualité sécurité pour les entreprises, plusieurs articles par semaine.","https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml","Presse","RSS",3,2,3,2],
+["ZATAZ","Site d'information sur la cybercriminalité et les fuites de données.","https://www.zataz.com/feed/","Presse","RSS",3,2,3,2],
+["Cyberveille santé","Alertes et vulnérabilités pour les établissements de santé.","https://cyberveille.esante.gouv.fr/alertes-et-vulnerabilites/rss.xml","Officiel","RSS",3,3,3,1]
+];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const note=n=>{const s=el("span","n","●".repeat(n));s.append(el("i","","●".repeat(3-n)));s.setAttribute("aria-label",n+" sur 3");return s};
+const tb=document.querySelector("#tab tbody");
+FLUX.forEach(([nom,role,url,type,fmt,a,b,c,d],i)=>{
+  const tr=el("tr"), td=el("td"), u=el("span","u",url); u.id="u"+i;
+  const bt=el("button","copy","Copier"); bt.type="button"; bt.dataset.copy="#u"+i;
+  td.append(el("b","",nom),document.createTextNode(role),u,bt);
+  const t=el("td"); t.append(el("span","pill"+(type==="Officiel"?" off":""),type));
+  tr.append(td,t,el("td","",fmt)); [a,b,c,d].forEach(n=>{const x=el("td");x.append(note(n));tr.append(x)}); tb.append(tr);
+});
+/* Aperçu lisible : on lit feed.xml comme le ferait un agrégateur */
+fetch("feed.xml").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  const x=new DOMParser().parseFromString(t,"application/xml"), box=document.querySelector("#items");
+  const its=[...x.querySelectorAll("item")]; if(!its.length)throw 0; box.textContent="";
+  document.querySelector("#nbItems").textContent=its.length+" articles · ";
+  const g=(n,s)=>{const e=n.querySelector(s);return e?e.textContent.trim():""};
+  its.forEach(n=>{
+    const row=el("article","it"), d=new Date(g(n,"pubDate"));
+    row.append(el("div","when",isNaN(d)?"":d.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})));
+    const b=el("div"), h=el("h3"), a=el("a","",g(n,"title")); a.href=g(n,"link"); a.target="_blank"; a.rel="noopener"; h.append(a);
+    const c=g(n,"category"); if(c)b.append(el("span","pill",c));
+    b.append(h,el("p","",g(n,"description"))); row.append(b); box.append(row);
+  });
+}).catch(()=>{document.querySelector("#items").textContent="";document.querySelector("#items").append(el("p","src","Le flux n'a pas pu être lu ici. Ouvrez directement le fichier feed.xml."))});
+try{document.querySelector("#feedUrl").textContent=new URL("feed.xml",location.href).href.split("#")[0]}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest("button.copy"); if(!b)return;
+  const txt=document.querySelector(b.dataset.copy).textContent, old=b.textContent;
+  const ok=()=>{b.textContent="Copié";setTimeout(()=>b.textContent=old,1400)};
+  try{navigator.clipboard.writeText(txt).then(ok).catch(()=>sel(b))}catch(x){sel(b)}});
+function sel(b){const r=document.createRange();r.selectNodeContents(document.querySelector(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+</script>
+</body>
+</html>
