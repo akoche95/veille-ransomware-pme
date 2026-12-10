@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veille rançongiciels et PME</title>
 <meta name="claude:search" content="Page de veille informatique sur les rançongiciels (ransomwares) et les attaques contre les PME en France. Elle montre les chiffres clés, la synthèse du mois, un journal d'articles datés que l'on filtre par catégorie, le déroulé d'une attaque avec ses parades et la méthode de veille. Un mode présentation affiche une section à la fois. Style bulletin d'alerte, bleu nuit et vermillon.">
+<link rel="alternate" type="application/rss+xml" title="Veille rançongiciels et PME" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +40,8 @@ main>section{padding:44px 0;border-top:1px solid var(--line)}
   <span><span class="dot"></span>Veille active</span>
   <span>Mise à jour : <span id="maj">10 déc. 2026</span></span>
   <span><span id="nb">8</span> entrées</span>
-  <span>Passage de l'agent : chaque lundi matin</span>
+  <span>Passage de l'agent : chaque vendredi matin</span>
+  <a href="flux.html" style="color:inherit">Flux RSS →</a>
   <button id="btnPres" type="button">Mode présentation</button>
 </div>
 
@@ -191,7 +193,7 @@ h1 .vs{color:var(--accent)}
 </section>
 
 <style>
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:24px 0 30px;counter-reset:f}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:24px 0 30px;counter-reset:f}
 .flow div{padding:16px 18px 16px 0;border-top:3px solid var(--ink);counter-increment:f}
 .flow div::before{content:"Étape " counter(f);font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
 .flow b{display:block;margin-bottom:2px}
@@ -206,12 +208,13 @@ h1 .vs{color:var(--accent)}
   <p class="eyebrow">06 · Méthode</p>
   <h2>Comment cette veille fonctionne</h2>
   <div class="flow">
-    <div><b>Collecte</b><span>Chaque lundi, un agent IA interroge le web sur les rançongiciels et les PME en France.</span></div>
-    <div><b>Tri</b><span>Il garde les articles datés, sourcés, qui apportent un fait nouveau. Source officielle avant presse, presse avant blog.</span></div>
-    <div><b>Fiche</b><span>Chaque article devient une entrée : date, source, résumé, ce que j'en retiens.</span></div>
-    <div><b>Synthèse</b><span>Les tendances du mois sont réécrites à partir des nouvelles entrées.</span></div>
+    <div><b>Planifier</b><span>Sujet délimité : les rançongiciels contre les PME en France. Objectif : savoir comment une PME se protège. Temps limité : un passage par semaine.</span></div>
+    <div><b>Sélectionner</b><span>Sources officielles d'abord (ANSSI, Cybermalveillance), presse spécialisée ensuite. Chaque flux est noté sur quatre critères.</span></div>
+    <div><b>Collecter</b><span>Flux RSS dans un agrégateur, alertes par mail, et un agent IA qui interroge le web chaque vendredi.</span></div>
+    <div><b>Analyser</b><span>Chaque article retenu devient une fiche : résumé, puis ce que j'en retiens. Les tendances du mois en sont tirées.</span></div>
+    <div><b>Diffuser</b><span>Ce site, hébergé sur GitHub Pages, et son flux RSS auquel chacun peut s'abonner.</span></div>
   </div>
-  <p class="eyebrow">Sources suivies</p>
+  <p class="eyebrow">Sources suivies · <a href="flux.html">voir tous les flux RSS et leur évaluation</a></p>
   <ul class="srcs">
     <li><a href="https://www.cert.ssi.gouv.fr/">CERT-FR / ANSSI<small>Officiel · alertes et panorama annuel</small></a></li>
     <li><a href="https://www.cybermalveillance.gouv.fr/">Cybermalveillance.gouv.fr<small>Officiel · assistance et baromètre TPE-PME</small></a></li>

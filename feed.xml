@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Veille rançongiciels et PME</title>
+<link>https://TON-PSEUDO.github.io/veille-ransomware-pme/</link>
+<atom:link href="https://TON-PSEUDO.github.io/veille-ransomware-pme/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Veille informatique hebdomadaire sur les rançongiciels et les attaques contre les PME en France : incidents, chiffres officiels, prévention.</description>
+<language>fr</language>
+<lastBuildDate>Thu, 10 Dec 2026 10:00:00 GMT</lastBuildDate>
+<!--NOUVEAUX-ITEMS-ICI-->
+<item>
+<title>Clinique Bizet (Paris) : près de 150 opérations annulées après une cyberattaque</title>
+<link>https://www.lebigdata.fr/une-cyberattaque-paralyse-une-clinique-parisienne-pres-de-150-operations-annulees</link>
+<guid isPermaLink="true">https://www.lebigdata.fr/une-cyberattaque-paralyse-une-clinique-parisienne-pres-de-150-operations-annulees</guid>
+<pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate>
+<category>Incident</category>
+<description>Dans la nuit du 6 au 7 décembre, la clinique perd ses logiciels de soins et son téléphone. Les pirates demandent une rançon. Les interventions du lundi sont annulées, les cas urgents transférés. Ce que j'en retiens : Une structure de taille moyenne s'arrête net sans informatique. La vraie question pour une PME : combien de jours peut-on tenir, et avec quel mode dégradé ? (Source : LeBigData (d'après France Inter))</description>
+</item>
+<item>
+<title>Cyberhebdo du 4 décembre : macompta.fr, Kubii, BRED et Cormeilles-en-Parisis touchés</title>
+<link>https://www.lemagit.fr/actualites/366655735/Cyberhebdo-du-4-decembre-2026-de-mal-en-pis</link>
+<guid isPermaLink="true">https://www.lemagit.fr/actualites/366655735/Cyberhebdo-du-4-decembre-2026-de-mal-en-pis</guid>
+<pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+<category>Incident</category>
+<description>Une cinquantaine d'attaques dans le monde, quatre en France. L'éditeur macompta.fr suspend ses services trois jours. La mairie de Cormeilles-en-Parisis reçoit une demande de rançon et refuse de payer. Ce que j'en retiens : macompta.fr avait placé sa facturation électronique sur des serveurs distincts : elle n'a pas été touchée. Le cloisonnement limite les dégâts. (Source : LeMagIT)</description>
+</item>
+<item>
+<title>Cyberhebdo du 27 novembre : 8 victimes françaises sur 48 attaques recensées</title>
+<link>https://www.lemagit.fr/actualites/366655521/Cyberhebdo-du-27-novembre-2026-une-semaine-dune-intensite-sans-precedent</link>
+<guid isPermaLink="true">https://www.lemagit.fr/actualites/366655521/Cyberhebdo-du-27-novembre-2026-une-semaine-dune-intensite-sans-precedent</guid>
+<pubDate>Fri, 27 Nov 2026 08:00:00 GMT</pubDate>
+<category>Incident</category>
+<description>CHU de Bordeaux visé par un rançongiciel revendiqué par Scarlettgroup, Inmac Wstore incapable de traiter ses commandes, vol de données clients chez Septeo IT Solutions. Ce que j'en retiens : Deux des victimes sont des fournisseurs informatiques de PME. Il faut demander à ses prestataires comment ils protègent nos données. (Source : LeMagIT)</description>
+</item>
+<item>
+<title>Infflux, prestataire informatique de grands groupes, revendiqué par The Gentlemen</title>
+<link>https://frenchbreaches.com/alertes/infflux-cyberattaque-fuite-donnees-fournisseur-carrefour-loreal-mwz33kx9e08t6py620m</link>
+<guid isPermaLink="true">https://frenchbreaches.com/alertes/infflux-cyberattaque-fuite-donnees-fournisseur-carrefour-loreal-mwz33kx9e08t6py620m</guid>
+<pubDate>Fri, 27 Nov 2026 08:00:00 GMT</pubDate>
+<category>Incident</category>
+<description>Le groupe The Gentlemen, apparu en 2025, affiche Infflux sur son site de fuites depuis le 16 novembre. Revendication jugée crédible mais non confirmée par l'entreprise. Ce que j'en retiens : Une revendication n'est pas une preuve. En veille, toujours distinguer « revendiqué » et « confirmé ». (Source : FrenchBreaches)</description>
+</item>
+<item>
+<title>Fiche officielle : protéger son entreprise contre les rançongiciels</title>
+<link>https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/entreprises/comment-proteger-entreprise-contre-rancongiciels</link>
+<guid isPermaLink="true">https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/entreprises/comment-proteger-entreprise-contre-rancongiciels</guid>
+<pubDate>Tue, 10 Nov 2026 08:00:00 GMT</pubDate>
+<category>Prévention</category>
+<description>Fiche mise à jour le 10 novembre. Elle rappelle que le rançongiciel est une extorsion punie de sept ans de prison et 100 000 € d'amende, et liste les réflexes en cas d'attaque. Ce que j'en retiens : Document de référence à afficher dans l'entreprise : déconnecter, alerter, ne pas payer, garder les preuves, porter plainte. (Source : Ma Sécurité (ministère de l'Intérieur))</description>
+</item>
+<item>
+<title>Next One : l'ERP et les sauvegardes chiffrés, un mois pour s'en remettre</title>
+<link>https://frenchbreaches.com/blog/le-geant-francais-de-laffichage-publicitaire-next-one-paralyse-par-une-cyberattaque</link>
+<guid isPermaLink="true">https://frenchbreaches.com/blog/le-geant-francais-de-laffichage-publicitaire-next-one-paralyse-par-une-cyberattaque</guid>
+<pubDate>Mon, 09 Nov 2026 08:00:00 GMT</pubDate>
+<category>Incident</category>
+<description>Fin septembre, un rançongiciel chiffre la base SQL Server du logiciel de gestion et les serveurs de sauvegarde. Devis et factures repartent en moins de 48 h sur un serveur prêté par le prestataire. Ce que j'en retiens : Le cas d'école : des sauvegardes branchées sur le même réseau tombent avec le reste. Il en faut une copie isolée, et un serveur de secours prévu d'avance. (Source : FrenchBreaches)</description>
+</item>
+<item>
+<title>ISAE-Supméca : toute l'infrastructure touchée par un rançongiciel</title>
+<link>https://frenchbreaches.com/alertes/cyberattaque-isae-supmeca-rancongiciel-infrastructure-informatique-mw4w3zidii5j32t03la</link>
+<guid isPermaLink="true">https://frenchbreaches.com/alertes/cyberattaque-isae-supmeca-rancongiciel-infrastructure-informatique-mw4w3zidii5j32t03la</guid>
+<pubDate>Thu, 05 Nov 2026 08:00:00 GMT</pubDate>
+<category>Incident</category>
+<description>L'école d'ingénieurs de Saint-Ouen est attaquée le samedi 31 octobre. Plainte déposée le 2 novembre, l'ANSSI accompagne la recherche des failles. Ce que j'en retiens : L'attaque tombe un samedi, veille de jour férié : les pirates visent les moments où personne ne surveille. (Source : FrenchBreaches)</description>
+</item>
+<item>
+<title>Panorama de la cybermenace 2025 : les PME pèsent 48 % des victimes de rançongiciel</title>
+<link>https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/</link>
+<guid isPermaLink="true">https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/</guid>
+<pubDate>Wed, 11 Mar 2026 08:00:00 GMT</pubDate>
+<category>Chiffres</category>
+<description>128 compromissions par rançongiciel connues de l'agence en 2025, contre 141 en 2024. Les PME, TPE et ETI passent de 37 % à 48 % des victimes, les collectivités de 17 % à 11 %. Ce que j'en retiens : Chiffre de référence de la veille. Il ne compte que les cas connus de l'ANSSI : la réalité est plus large. (Source : ANSSI)</description>
+</item>
+</channel>
+</rss>
