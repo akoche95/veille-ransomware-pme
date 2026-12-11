@@ -241,20 +241,32 @@ body.present #journal .entry:nth-child(n+5){display:none}
 
 <script>
 /* ===== DONNÉES DE LA VEILLE (mises à jour chaque semaine) ===== */
-const MAJ = "2026-12-10";
+const MAJ = "2026-12-11";
 const SYNTHESE = {
   mois: "Décembre 2026",
   points: [
     ["La santé et les collectivités restent en première ligne", "Clinique Bizet à Paris (près de 150 opérations annulées), CHU de Bordeaux, mairie de Cormeilles-en-Parisis : trois attaques avec demande de rançon ou rançongiciel en moins de trois semaines."],
     ["Les prestataires informatiques servent de porte d'entrée", "Infflux, Septeo IT Solutions, Inmac Wstore : quand le fournisseur est touché, ses clients PME le sont par ricochet. L'ANSSI consacre un chapitre de son panorama au ciblage des sous-traitants."],
-    ["Les sauvegardes sont visées en même temps que les données", "Chez Next One, les serveurs de sauvegarde ont été chiffrés avec l'ERP. Reprise partielle en 48 h grâce à un serveur prêté, mais un mois pour revenir à la normale."],
-    ["Refuser de payer devient la règle affichée", "Cormeilles-en-Parisis a isolé ses serveurs, saisi l'ANSSI et refusé la rançon, conformément à la consigne du ministère de l'Intérieur."],
+    ["Un accès oublié ou un équipement non corrigé suffit", "Addveo est attaqué par un accès hérité d'une ancienne collaboration, jamais désactivé. Le CERT-FR alerte le 9 décembre sur une faille Fortinet déjà exploitée : l'étape 1 d'une attaque passe souvent par là."],
+    ["Refuser de payer devient la règle affichée", "Cormeilles-en-Parisis et Addveo déclarent avoir refusé de payer, conformément à la consigne du ministère de l'Intérieur. Le Royaume-Uni veut aller plus loin en l'interdisant au secteur public et aux infrastructures critiques."],
     ["Moins d'attaques connues, mais plus de PME parmi elles", "128 cas connus de l'ANSSI en 2025 contre 141 en 2024, alors que la part des PME, TPE et ETI passe de 37 % à 48 %."]
   ]
 };
 /* cat : "Incident" | "Chiffres" | "Prévention". Entrées les plus récentes en premier. */
 const ENTREES = [
 /*NOUVELLES-ENTREES-ICI*/
+{d:"2026-12-09",src:"FrenchBreaches",url:"https://frenchbreaches.com/alertes/addveo-cyberattaque-fuite-donnees-clients-rancon-mxgg8jakblo80mwx58r",cat:"Incident",secteur:"Hébergeur (PME)",
+ titre:"Addveo : un ancien accès jamais coupé sert à voler des données, puis à réclamer de l'argent",
+ resume:"L'hébergeur parisien confirme une intrusion entre le 28 novembre et le 1er décembre, par un accès hérité d'une ancienne collaboration : e-mails, noms et mots de passe chiffrés de clients sont copiés. Selon l'entreprise, l'auteur a exigé un paiement ; elle dit avoir refusé, renouvelé tous ses accès, notifié la CNIL et préparé une plainte.",
+ retiens:"Pas besoin de faille technique : un compte oublié suffit. À chaque départ de salarié ou fin de contrat prestataire, couper les accès le jour même et les passer en revue régulièrement."},
+{d:"2026-12-09",src:"CERT-FR (ANSSI)",url:"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/",cat:"Prévention",secteur:"Équipements réseau",
+ titre:"Alerte CERT-FR : faille activement exploitée dans Fortinet FortiManager et FortiAnalyzer",
+ resume:"L'alerte CERTFR-2026-ALE-021 signale une vulnérabilité qui permet à un attaquant non authentifié de contourner l'authentification de l'interface de gestion et d'exécuter du code à distance. Fortinet indique qu'elle est déjà exploitée ; le CERT-FR demande d'appliquer les correctifs et, en attendant, de fermer ou restreindre l'interface d'administration.",
+ retiens:"L'alerte ne parle pas de rançongiciel, mais un équipement exposé et non corrigé est une porte d'entrée classique (étape 1). Une PME doit savoir qui applique ces correctifs, et ne jamais laisser une interface d'administration ouverte sur Internet."},
+{d:"2026-12-04",src:"LeMagIT",url:"https://www.lemagit.fr/actualites/366655716/Au-Royaume-Uni-certaines-organisations-nauront-plus-de-droit-de-ceder-aux-rancongiciels",cat:"Prévention",secteur:"Réglementation (Royaume-Uni)",
+ titre:"Royaume-Uni : vers une interdiction de payer les rançons pour le secteur public et les infrastructures critiques",
+ resume:"Le gouvernement britannique prépare une loi interdisant aux organismes publics et aux exploitants d'infrastructures critiques (hôpitaux, écoles, conseils locaux, énergie, rail) de payer une rançon. Les moyennes et grandes entreprises privées devraient déclarer leurs incidents de rançongiciel ; le projet définitif est attendu d'ici la fin du mois.",
+ retiens:"En France, ne pas payer reste une consigne, pas une interdiction. La tendance va vers moins de paiements et plus de déclarations : mieux vaut bâtir son plan de reprise sans compter sur la rançon."},
 {d:"2026-12-07",src:"LeBigData (d'après France Inter)",url:"https://www.lebigdata.fr/une-cyberattaque-paralyse-une-clinique-parisienne-pres-de-150-operations-annulees",cat:"Incident",secteur:"Santé privée",
  titre:"Clinique Bizet (Paris) : près de 150 opérations annulées après une cyberattaque",
  resume:"Dans la nuit du 6 au 7 décembre, la clinique perd ses logiciels de soins et son téléphone. Les pirates demandent une rançon. Les interventions du lundi sont annulées, les cas urgents transférés.",

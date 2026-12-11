@@ -6,8 +6,32 @@
 <atom:link href="https://akoche95.github.io/veille-ransomware-pme/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Veille informatique hebdomadaire sur les rançongiciels et les attaques contre les PME en France : incidents, chiffres officiels, prévention.</description>
 <language>fr</language>
-<lastBuildDate>Thu, 10 Dec 2026 10:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 08:00:00 GMT</lastBuildDate>
 <!--NOUVEAUX-ITEMS-ICI-->
+<item>
+<title>Addveo : un ancien accès jamais coupé sert à voler des données, puis à réclamer de l'argent</title>
+<link>https://frenchbreaches.com/alertes/addveo-cyberattaque-fuite-donnees-clients-rancon-mxgg8jakblo80mwx58r</link>
+<guid isPermaLink="true">https://frenchbreaches.com/alertes/addveo-cyberattaque-fuite-donnees-clients-rancon-mxgg8jakblo80mwx58r</guid>
+<pubDate>Wed, 09 Dec 2026 08:00:00 GMT</pubDate>
+<category>Incident</category>
+<description>L'hébergeur parisien confirme une intrusion entre le 28 novembre et le 1er décembre, par un accès hérité d'une ancienne collaboration : e-mails, noms et mots de passe chiffrés de clients sont copiés. Selon l'entreprise, l'auteur a exigé un paiement ; elle dit avoir refusé, renouvelé tous ses accès, notifié la CNIL et préparé une plainte. Ce que j'en retiens : Pas besoin de faille technique : un compte oublié suffit. À chaque départ de salarié ou fin de contrat prestataire, couper les accès le jour même et les passer en revue régulièrement. (Source : FrenchBreaches)</description>
+</item>
+<item>
+<title>Alerte CERT-FR : faille activement exploitée dans Fortinet FortiManager et FortiAnalyzer</title>
+<link>https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/</link>
+<guid isPermaLink="true">https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/</guid>
+<pubDate>Wed, 09 Dec 2026 08:00:00 GMT</pubDate>
+<category>Prévention</category>
+<description>L'alerte CERTFR-2026-ALE-021 signale une vulnérabilité qui permet à un attaquant non authentifié de contourner l'authentification de l'interface de gestion et d'exécuter du code à distance. Fortinet indique qu'elle est déjà exploitée ; le CERT-FR demande d'appliquer les correctifs et, en attendant, de fermer ou restreindre l'interface d'administration. Ce que j'en retiens : L'alerte ne parle pas de rançongiciel, mais un équipement exposé et non corrigé est une porte d'entrée classique (étape 1). Une PME doit savoir qui applique ces correctifs, et ne jamais laisser une interface d'administration ouverte sur Internet. (Source : CERT-FR (ANSSI))</description>
+</item>
+<item>
+<title>Royaume-Uni : vers une interdiction de payer les rançons pour le secteur public et les infrastructures critiques</title>
+<link>https://www.lemagit.fr/actualites/366655716/Au-Royaume-Uni-certaines-organisations-nauront-plus-de-droit-de-ceder-aux-rancongiciels</link>
+<guid isPermaLink="true">https://www.lemagit.fr/actualites/366655716/Au-Royaume-Uni-certaines-organisations-nauront-plus-de-droit-de-ceder-aux-rancongiciels</guid>
+<pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+<category>Prévention</category>
+<description>Le gouvernement britannique prépare une loi interdisant aux organismes publics et aux exploitants d'infrastructures critiques (hôpitaux, écoles, conseils locaux, énergie, rail) de payer une rançon. Les moyennes et grandes entreprises privées devraient déclarer leurs incidents de rançongiciel ; le projet définitif est attendu d'ici la fin du mois. Ce que j'en retiens : En France, ne pas payer reste une consigne, pas une interdiction. La tendance va vers moins de paiements et plus de déclarations : mieux vaut bâtir son plan de reprise sans compter sur la rançon. (Source : LeMagIT)</description>
+</item>
 <item>
 <title>Clinique Bizet (Paris) : près de 150 opérations annulées après une cyberattaque</title>
 <link>https://www.lebigdata.fr/une-cyberattaque-paralyse-une-clinique-parisienne-pres-de-150-operations-annulees</link>
